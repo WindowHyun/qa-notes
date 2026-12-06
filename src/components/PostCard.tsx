@@ -1,19 +1,18 @@
 import { Link } from 'react-router-dom';
-import { media, postPath } from '../data';
+import { postPath } from '../data';
 import type { Post } from '../types';
 
 export default function PostCard({ p }: { p: Post }) {
   return (
     <li className="card">
       <Link to={postPath(p.no)}>
-        <img src={media(p.no, 'thumb.jpg')} width={540} height={675} alt="" loading="lazy" />
+        <span className="date">{p.publishDate}</span>
         <div className="card-body">
-          <p className="meta">
-            {p.category} · {p.publishDate}
+          <h3>
+            {p.title}
             {p.draft && <span className="badge">초안</span>}
-          </p>
-          <h3>{p.title}</h3>
-          <p className="desc">{p.definition}</p>
+          </h3>
+          <p className="desc">{p.category} · {p.definition}</p>
         </div>
       </Link>
     </li>

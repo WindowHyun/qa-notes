@@ -22,7 +22,7 @@ export default function App() {
       <header className="site">
         <div className="wrap bar">
           <Link to="/" className="brand">{site.siteName}</Link>
-          <nav aria-label="주 메뉴">
+          <nav className="menu" aria-label="주 메뉴">
             <NavLink to="/" end>글</NavLink>
             <NavLink to="/about/">소개</NavLink>
           </nav>
