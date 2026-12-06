@@ -1,0 +1,35 @@
+{
+  "name": "qa-notes",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "validate": "tsx scripts/validate.ts",
+    "generate": "tsx scripts/generate.ts",
+    "data": "tsx scripts/build-data.ts",
+    "stock": "tsx scripts/stock.ts",
+    "dev": "tsx scripts/build-data.ts --drafts && vite",
+    "review": "npm run validate && tsx scripts/generate.ts --videos=all && npm run dev",
+    "build": "npm run validate && tsx scripts/build-data.ts && tsc --noEmit && vite build && tsx scripts/postbuild.ts",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "ajv": "^8.20.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}

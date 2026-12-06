@@ -1,0 +1,9 @@
+[
+  { "no": 1, "topicId": "boundary-value-analysis", "title": "경계값 분석", "publishDate": "2026-12-05", "status": "active" },
+  { "no": 2, "topicId": "equivalence-partitioning", "title": "동등 분할", "publishDate": "2026-12-06", "status": "active" },
+  { "no": 3, "topicId": "decision-table", "title": "결정 테이블", "publishDate": "2026-12-07", "status": "active" },
+  { "no": 4, "topicId": "state-transition-testing", "title": "상태 전이 테스트", "publishDate": "2026-12-08", "status": "active" },
+  { "no": 5, "topicId": "pairwise-testing", "title": "페어와이즈 테스트", "publishDate": "2026-12-09", "status": "active" },
+  { "no": 6, "topicId": "exploratory-testing", "title": "탐색적 테스트", "publishDate": "2026-12-10", "status": "active" },
+  { "no": 7, "topicId": "risk-based-testing", "title": "리스크 기반 테스트", "publishDate": "2026-12-11", "status": "active" }
+]

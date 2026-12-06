@@ -1,0 +1,19 @@
+{
+  "siteName": "QA 실무노트",
+  "siteDescription": "QA 용어와 테스트 기법을 기획자 시점과 개발자 시점으로 하루 하나씩 풀어 쓰는 블로그",
+  "author": {
+    "name": "",
+    "intro": ""
+  },
+  "portfolioUrl": "",
+  "goatcounterCode": "",
+  "googleSiteVerification": "",
+  "naverSiteVerification": "",
+  "about": {
+    "reason": [
+      "QA 용어는 기획자와 개발자가 각자 다르게 이해한 채 쓰는 경우가 많습니다.",
+      "이 블로그는 하나의 개념을 기획자 시점과 개발자 시점으로 나란히 풀어 쓰고, 가상의 예시로 확인해 보는 기록입니다."
+    ],
+    "topics": ["테스트 설계 기법", "테스트 전략과 우선순위", "기획자·개발자와 QA의 협업 포인트"]
+  }
+}

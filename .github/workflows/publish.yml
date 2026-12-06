@@ -1,0 +1,159 @@
+name: publish
+
+on:
+  schedule:
+    - cron: '17 23 * * *' # 한국 시간 오전 8:17 (GitHub 사정으로 늦어질 수 있음)
+  workflow_dispatch:
+  push:
+    branches: [main] # 푸시에서는 검사·생성·빌드만 하고 배포하지 않는다
+
+permissions: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      stock: ${{ steps.stock.outputs.stock }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: 의존성 설치
+        id: deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-cjk
+          pip install -r requirements.txt
+          npm ci
+      - name: 사이트 주소 정하기
+        id: site
+        env:
+          OVERRIDE: ${{ vars.SITE_URL }}
+        run: |
+          owner="${GITHUB_REPOSITORY_OWNER,,}"
+          repo="${GITHUB_REPOSITORY#*/}"
+          if [ -n "$OVERRIDE" ]; then url="$OVERRIDE"
+          elif [ "${repo,,}" = "$owner.github.io" ]; then url="https://$owner.github.io"
+          else url="https://$owner.github.io/$repo"; fi
+          echo "SITE_URL=${url%/}" >> "$GITHUB_ENV"
+      - name: 글 검사 (스키마, 중복, 유사도, 영상)
+        id: validate
+        run: npm run validate
+      - name: 단위 테스트
+        id: test
+        run: npm test
+      - uses: actions/cache@v4
+        with:
+          path: generated
+          key: gen-${{ hashFiles('scripts/make_assets.py') }}-${{ github.run_id }}
+          restore-keys: gen-${{ hashFiles('scripts/make_assets.py') }}-
+      - name: 카드·영상 생성
+        id: generate
+        run: npm run generate
+      - name: 빌드
+        id: build
+        run: npm run build
+      - name: 검토 완료 재고 세기
+        id: stock
+        run: echo "stock=$(npm run --silent stock)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'push'
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  # 60일 동안 저장소 활동이 없으면 예약 실행이 꺼진다. 실행할 때마다 스스로를 다시 켜서 시계를 되돌린다.
+  keepalive:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: 예약 워크플로 다시 켜기
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: gh api -X PUT "repos/$REPO/actions/workflows/publish.yml/enable"
+
+  notify-failure:
+    needs: [build, deploy, keepalive]
+    if: failure()
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+      actions: read
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const runUrl = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
+            const jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRun, { owner, repo, run_id: context.runId });
+            const failed = jobs
+              .filter((j) => j.conclusion === 'failure')
+              .flatMap((j) => (j.steps ?? []).filter((s) => s.conclusion === 'failure').map((s) => `${j.name} → ${s.name}`));
+            const body = [
+              `실행 방식: ${context.eventName}`,
+              '실패한 단계:',
+              ...(failed.length ? failed.map((f) => `- ${f}`) : ['- (단계를 찾지 못했습니다. 실행 로그를 확인하세요)']),
+              '',
+              `실행 로그: ${runUrl}`,
+              `시각(UTC): ${new Date().toISOString()}`,
+            ].join('\n');
+            const label = 'pipeline-failure';
+            await github.rest.issues.createLabel({ owner, repo, name: label, color: 'B60205' }).catch(() => {});
+            const open = await github.rest.issues.listForRepo({ owner, repo, state: 'open', labels: label, per_page: 1 });
+            if (open.data.length) {
+              await github.rest.issues.createComment({ owner, repo, issue_number: open.data[0].number, body });
+            } else {
+              await github.rest.issues.create({ owner, repo, title: '[자동 알림] 공개 파이프라인 실패', labels: [label], body });
+            }
+
+  notify-low-stock:
+    needs: [build, deploy]
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/github-script@v7
+        env:
+          STOCK: ${{ needs.build.outputs.stock }}
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const stock = Number(process.env.STOCK);
+            if (!(stock <= 7)) return;
+            const label = 'low-stock';
+            await github.rest.issues.createLabel({ owner, repo, name: label, color: 'FBCA04' }).catch(() => {});
+            const open = await github.rest.issues.listForRepo({ owner, repo, state: 'open', labels: label, per_page: 1 });
+            if (open.data.length) return; // 열린 이슈가 있으면 매일 댓글을 달지 않는다
+            await github.rest.issues.create({
+              owner, repo, labels: [label],
+              title: `[자동 알림] 검토 완료된 남은 글이 ${stock}개입니다`,
+              body: `공개일이 아직 오지 않았고 draft: false 인 글이 ${stock}개 남았습니다.\n새 글을 검토해서 draft를 false로 바꿔 주세요. (README의 '검토 방법' 참고)`,
+            });
