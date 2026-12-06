@@ -4,7 +4,7 @@
   "publishDate": "2026-12-24",
   "category": "테스트 운영",
   "series": { "id": "test-operations", "name": "테스트 운영" },
-  "draft": true,
+  "draft": false,
   "title": "테스트 데이터 관리",
   "definition": "시험에 쓰는 데이터를 목적에 맞게 준비하고, 개인정보는 가려서 안전하게 쓰고 정리하는 일입니다.",
   "usage": "회원, 주문, 결제 정보가 필요한 시험 환경을 준비하고 유지하는 일",

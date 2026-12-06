@@ -4,7 +4,7 @@
   "publishDate": "2026-12-26",
   "category": "결함 관리",
   "series": { "id": "defect-management", "name": "결함 관리" },
-  "draft": true,
+  "draft": false,
   "title": "결함 누출률",
   "definition": "전체 결함 중 시험에서 놓치고 출시 후에 발견된 결함의 비율로, 테스트가 얼마나 걸러 냈는지 보는 지표입니다.",
   "usage": "출시 후 회고에서 시험이 어디서 놓쳤는지 돌아보고 개선점을 찾는 상황",

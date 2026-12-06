@@ -4,7 +4,7 @@
   "publishDate": "2026-12-10",
   "category": "테스트 전략",
   "series": { "id": "test-approaches", "name": "테스트 접근법" },
-  "draft": true,
+  "draft": false,
   "title": "탐색적 테스트",
   "definition": "시험 설계, 실행, 학습을 동시에 하며 정해 둔 목표(차터)를 따라 제품을 탐색하는 테스트 방식입니다.",
   "usage": "새 기능, 요구사항이 모호한 영역, 정해진 케이스로 찾기 어려운 문제 탐색",

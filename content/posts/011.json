@@ -4,7 +4,7 @@
   "publishDate": "2026-12-15",
   "category": "테스트 전략",
   "series": { "id": "test-approaches", "name": "테스트 접근법" },
-  "draft": true,
+  "draft": false,
   "title": "스모크 테스트",
   "definition": "새로 배포한 빌드에서 핵심 기능이 최소한 동작하는지 몇 분 안에 빠르게 확인하는 테스트입니다.",
   "usage": "테스트 환경에 새 빌드를 올린 직후의 첫 확인",

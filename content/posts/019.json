@@ -4,7 +4,7 @@
   "publishDate": "2026-12-23",
   "category": "테스트 전략",
   "series": { "id": "test-approaches", "name": "테스트 접근법" },
-  "draft": true,
+  "draft": false,
   "title": "테스트 더블",
   "definition": "시험 대상이 기대는 외부 부품(결제, 메일 등)을 가짜로 바꿔, 대상만 따로 빠르게 확인하는 방법입니다.",
   "usage": "외부 결제, 메일 발송, 현재 시각처럼 직접 쓰기 어렵거나 느린 부품이 걸린 코드 시험",

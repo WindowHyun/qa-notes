@@ -4,7 +4,7 @@
   "publishDate": "2026-12-20",
   "category": "품질 기준",
   "series": { "id": "quality-criteria", "name": "품질 기준" },
-  "draft": true,
+  "draft": false,
   "title": "테스트 커버리지",
   "definition": "테스트가 코드나 요구사항의 어디까지 실행하고 확인했는지를 비율로 나타낸 지표입니다.",
   "usage": "테스트가 빠뜨린 부분을 찾고 시험의 빈틈을 점검하는 상황",

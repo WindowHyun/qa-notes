@@ -4,7 +4,7 @@
   "publishDate": "2026-12-22",
   "category": "비기능 테스트",
   "series": { "id": "non-functional-testing", "name": "비기능 테스트" },
-  "draft": true,
+  "draft": false,
   "title": "부하 테스트",
   "definition": "많은 사용자가 동시에 쓰는 상황을 흉내 내어, 응답 속도와 오류가 어디까지 버티는지 확인하는 테스트입니다.",
   "usage": "할인 행사, 예매 오픈, 마감일처럼 접속이 한꺼번에 몰리는 상황의 대비",

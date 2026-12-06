@@ -4,7 +4,7 @@
   "publishDate": "2026-12-21",
   "category": "테스트 전략",
   "series": { "id": "test-approaches", "name": "테스트 접근법" },
-  "draft": true,
+  "draft": false,
   "title": "불안정한 테스트",
   "definition": "코드가 그대로인데도 어떤 때는 성공하고 어떤 때는 실패하는, 믿을 수 없는 자동화 테스트입니다.",
   "usage": "자동화 테스트가 간헐적으로 실패해 배포 판단을 흐릴 때",

@@ -4,7 +4,7 @@
   "publishDate": "2026-12-19",
   "category": "품질 기준",
   "series": { "id": "quality-criteria", "name": "품질 기준" },
-  "draft": true,
+  "draft": false,
   "title": "인수 기준",
   "definition": "기능이 끝났다고 말할 수 있는 조건을 주어진 상황, 행동, 결과의 형식으로 미리 적어 둔 기준입니다.",
   "usage": "개발을 시작하기 전에 기획자, 개발자, QA가 완료 조건을 맞추는 자리",

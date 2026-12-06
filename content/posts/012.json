@@ -4,7 +4,7 @@
   "publishDate": "2026-12-16",
   "category": "테스트 전략",
   "series": { "id": "test-approaches", "name": "테스트 접근법" },
-  "draft": true,
+  "draft": false,
   "title": "테스트 피라미드",
   "definition": "빠르고 싼 단위 테스트는 많이, 느리고 비싼 화면 테스트는 적게 두는 테스트 구성의 균형을 말합니다.",
   "usage": "자동화 테스트를 어떤 층에 얼마나 둘지 정하는 설계 회의",
