@@ -4,7 +4,7 @@
   "publishDate": "2026-12-13",
   "category": "테스트 설계",
   "series": { "id": "design-techniques", "name": "테스트 설계 기법" },
-  "draft": true,
+  "draft": false,
   "title": "시나리오 테스트",
   "definition": "사용자가 목표를 이루는 흐름을 처음부터 끝까지 따라가며 정상, 대안, 예외 경로를 확인하는 기법입니다.",
   "usage": "가입부터 구매까지 여러 화면과 기능이 이어지는 사용자 흐름",

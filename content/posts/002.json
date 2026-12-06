@@ -4,7 +4,7 @@
   "publishDate": "2026-12-06",
   "category": "테스트 설계",
   "series": { "id": "design-techniques", "name": "테스트 설계 기법" },
-  "draft": true,
+  "draft": false,
   "title": "동등 분할",
   "definition": "같은 결과를 내는 입력끼리 그룹으로 묶고, 그룹마다 대표값 하나만 골라 시험하는 설계 기법입니다.",
   "usage": "입력 종류가 많아 전부 시험할 수 없는 쿠폰 코드, 회원 유형, 파일 형식",

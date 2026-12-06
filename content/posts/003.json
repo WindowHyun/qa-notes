@@ -4,7 +4,7 @@
   "publishDate": "2026-12-07",
   "category": "테스트 설계",
   "series": { "id": "design-techniques", "name": "테스트 설계 기법" },
-  "draft": true,
+  "draft": false,
   "title": "결정 테이블",
   "definition": "조건의 조합과 그에 따른 동작을 표로 정리해, 빠지거나 겹치는 규칙이 없는지 확인하는 설계 기법입니다.",
   "usage": "여러 조건이 함께 결과를 정하는 대출 연장, 환불 가능 여부, 권한 판단 규칙",

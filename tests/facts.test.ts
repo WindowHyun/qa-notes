@@ -69,4 +69,51 @@ describe('글 속 숫자와 계산 확인', () => {
     expect(scores).toEqual([15, 10, 8, 4]);
     expect(5 * 5).toBe(25); // '최대 25점'
   });
+  it('18번 부하 테스트: 20회 측정의 합계·평균·p95', () => {
+    const samples = [...Array(18).fill(1), 2, 11].sort((a, b) => a - b);
+    expect(samples).toHaveLength(20);
+    const sum = samples.reduce((a, b) => a + b);
+    expect(sum).toBe(31); // 18×1 + 2 + 11
+    expect(sum / samples.length).toBe(1.55);
+    expect(samples[Math.ceil(0.95 * samples.length) - 1]).toBe(2); // 작은 쪽에서 19번째
+    expect(Math.max(...samples)).toBe(11);
+    const t = text(post(18));
+    for (const s of ['합계 31초', '31 ÷ 20 = 1.55초', '19번째 = 2초']) expect(t).toContain(s);
+  });
+
+  it('20번 테스트 데이터: 가리기 예시가 규칙대로 만들어지고 길이가 유지된다', () => {
+    const phone = (s: string) => s.replace(/^(\d{3})-\d{4}-(\d{4})$/, '$1-****-$2');
+    const card = (s: string) => s.replace(/^\d{4}-\d{4}-\d{4}-(\d{4})$/, '****-****-****-$1');
+    const email = (s: string) => s.replace(/^(.)[^@]*@/, '$1***@');
+    const birth = (s: string) => s.replace(/^(\d{4})-\d{2}-\d{2}$/, '$1-**-**');
+    expect(phone('010-1234-5678')).toBe('010-****-5678');
+    expect(card('1234-5678-9012-3456')).toBe('****-****-****-3456');
+    expect(email('user01@example.com')).toBe('u***@example.com');
+    expect(birth('1990-03-21')).toBe('1990-**-**');
+    expect(phone('010-1234-5678')).toHaveLength('010-1234-5678'.length);
+    expect(card('1234-5678-9012-3456')).toHaveLength('1234-5678-9012-3456'.length);
+    const t = text(post(20));
+    for (const s of ['010-****-5678', '****-****-****-3456', 'u***@example.com', '1990-**-**']) expect(t).toContain(s);
+  });
+
+  it('21번 종료 기준: 실행률 100%, 통과율 95%, 치명 결함 1건이면 보류', () => {
+    expect((120 / 120) * 100).toBe(100);
+    expect((114 / 120) * 100).toBe(95);
+    const [executed, passed, critical] = [120, 114, 1];
+    const meets = [executed / 120 >= 1, passed / executed >= 0.95, critical === 0];
+    expect(meets).toEqual([true, true, false]);
+    expect(meets.every(Boolean)).toBe(false); // 종합 판정: 출시 보류
+    const t = text(post(21));
+    for (const s of ['120 ÷ 120 = 100%', '114 ÷ 120 = 95%', '출시 보류']) expect(t).toContain(s);
+  });
+
+  it('22번 결함 누출률: 4/40=10%, 15/60=25%, 걸러 낸 비율 90%·75%', () => {
+    const rate = (inTest: number, after: number) => (after / (inTest + after)) * 100;
+    expect(rate(36, 4)).toBe(10);
+    expect(rate(45, 15)).toBe(25);
+    expect(100 - rate(36, 4)).toBe(90);
+    expect(100 - rate(45, 15)).toBe(75);
+    const t = text(post(22));
+    for (const s of ['4 ÷ 40 = 10%', '15 ÷ 60 = 25%', '36 ÷ 40 = 90%', '45 ÷ 60 = 75%']) expect(t).toContain(s);
+  });
 });

@@ -4,7 +4,7 @@
   "publishDate": "2026-12-09",
   "category": "테스트 설계",
   "series": { "id": "design-techniques", "name": "테스트 설계 기법" },
-  "draft": true,
+  "draft": false,
   "title": "페어와이즈 테스트",
   "definition": "모든 조합 대신, 어느 두 입력의 값 쌍이든 최소 한 번은 나오도록 조합을 골라 줄이는 설계 기법입니다.",
   "usage": "브라우저, 운영체제, 언어처럼 선택 항목이 많은 설정 조합 테스트",

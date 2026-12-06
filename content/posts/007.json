@@ -4,7 +4,7 @@
   "publishDate": "2026-12-11",
   "category": "테스트 전략",
   "series": { "id": "test-approaches", "name": "테스트 접근법" },
-  "draft": true,
+  "draft": false,
   "title": "리스크 기반 테스트",
   "definition": "문제가 생길 가능성과 생겼을 때의 영향을 곱해, 위험이 큰 곳부터 테스트 시간을 쓰는 우선순위 방식입니다.",
   "usage": "일정이 빠듯할 때 무엇을 먼저, 얼마나 깊게 시험할지 정하는 상황",

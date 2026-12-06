@@ -4,7 +4,7 @@
   "publishDate": "2026-12-14",
   "category": "테스트 전략",
   "series": { "id": "test-approaches", "name": "테스트 접근법" },
-  "draft": true,
+  "draft": false,
   "title": "회귀 테스트",
   "definition": "코드를 고친 뒤에 예전에 잘 되던 기능이 그대로 잘 되는지 다시 확인하는 테스트입니다.",
   "usage": "기능 수정, 결함 수정, 라이브러리 업데이트 같은 변경 직후",

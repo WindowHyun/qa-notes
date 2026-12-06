@@ -4,7 +4,7 @@
   "publishDate": "2026-12-17",
   "category": "결함 관리",
   "series": { "id": "defect-management", "name": "결함 관리" },
-  "draft": true,
+  "draft": false,
   "title": "심각도와 우선순위",
   "definition": "심각도는 결함이 미치는 피해의 크기, 우선순위는 언제 먼저 고칠지의 순서로 서로 다른 기준입니다.",
   "usage": "결함 회의에서 무엇부터 고칠지 정하고 일정을 조율하는 일",

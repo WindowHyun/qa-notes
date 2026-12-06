@@ -4,7 +4,7 @@
   "publishDate": "2026-12-12",
   "category": "테스트 설계",
   "series": { "id": "design-techniques", "name": "테스트 설계 기법" },
-  "draft": true,
+  "draft": false,
   "title": "오류 추측",
   "definition": "경험과 직감으로 결함이 숨어 있을 만한 입력과 상황을 미리 짚어 보고 골라 시험하는 설계 기법입니다.",
   "usage": "입력칸, 파일 올리기, 결제처럼 과거에 문제가 자주 났던 기능",

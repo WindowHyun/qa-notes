@@ -4,7 +4,7 @@
   "publishDate": "2026-12-05",
   "category": "테스트 설계",
   "series": { "id": "design-techniques", "name": "테스트 설계 기법" },
-  "draft": true,
+  "draft": false,
   "title": "경계값 분석",
   "definition": "입력 범위의 끝과 그 바로 안팎의 값을 골라, 오류가 몰리는 경계를 집중해서 확인하는 설계 기법입니다.",
   "usage": "나이, 수량, 글자 수, 금액처럼 숫자 범위가 있는 입력칸",

@@ -15,5 +15,10 @@
   { "no": 14, "topicId": "bug-report", "title": "결함 보고서 쓰기", "publishDate": "2026-12-18", "status": "active" },
   { "no": 15, "topicId": "acceptance-criteria", "title": "인수 기준", "publishDate": "2026-12-19", "status": "active" },
   { "no": 16, "topicId": "test-coverage", "title": "테스트 커버리지", "publishDate": "2026-12-20", "status": "active" },
-  { "no": 17, "topicId": "flaky-test", "title": "불안정한 테스트", "publishDate": "2026-12-21", "status": "active" }
+  { "no": 17, "topicId": "flaky-test", "title": "불안정한 테스트", "publishDate": "2026-12-21", "status": "active" },
+  { "no": 18, "topicId": "load-testing", "title": "부하 테스트", "publishDate": "2026-12-22", "status": "active" },
+  { "no": 19, "topicId": "test-double", "title": "테스트 더블", "publishDate": "2026-12-23", "status": "active" },
+  { "no": 20, "topicId": "test-data-management", "title": "테스트 데이터 관리", "publishDate": "2026-12-24", "status": "active" },
+  { "no": 21, "topicId": "exit-criteria", "title": "테스트 종료 기준", "publishDate": "2026-12-25", "status": "active" },
+  { "no": 22, "topicId": "defect-escape-rate", "title": "결함 누출률", "publishDate": "2026-12-26", "status": "active" }
 ]
