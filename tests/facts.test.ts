@@ -36,6 +36,28 @@ describe('글 속 숫자와 계산 확인', () => {
       for (let b = a + 1; b < 4; b++) expect(new Set(rows.map((r) => `${r[a]}${r[b]}`)).size).toBe(9);
   });
 
+  it('12번 테스트 피라미드: 700+200+100 = 1,000 이고 비율은 70·20·10%', () => {
+    const counts = [700, 200, 100];
+    const total = counts.reduce((a, b) => a + b);
+    expect(total).toBe(1000);
+    expect(counts.map((c) => (c / total) * 100)).toEqual([70, 20, 10]);
+    expect(text(post(12))).toContain('1,000개');
+  });
+
+  it('16번 커버리지: 170/200, 6/8, 18/20 의 비율', () => {
+    expect((170 / 200) * 100).toBe(85);
+    expect((6 / 8) * 100).toBe(75);
+    expect((18 / 20) * 100).toBe(90);
+    const t = text(post(16));
+    for (const s of ['170 ÷ 200 = 85%', '6 ÷ 8 = 75%', '18 ÷ 20 = 90%']) expect(t).toContain(s);
+  });
+
+  it('17번 불안정한 테스트: 20번 중 17번 성공은 85%', () => {
+    expect((17 / 20) * 100).toBe(85);
+    expect(20 - 17).toBe(3);
+    expect(text(post(17))).toContain('20번 중 17번 성공 (85%)');
+  });
+
   it('7번 리스크: 가능성×영향 점수와 내림차순 순서', () => {
     const p = post(7);
     const scores = p.examples.map((e) => {

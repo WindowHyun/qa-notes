@@ -5,5 +5,15 @@
   { "no": 4, "topicId": "state-transition-testing", "title": "상태 전이 테스트", "publishDate": "2026-12-08", "status": "active" },
   { "no": 5, "topicId": "pairwise-testing", "title": "페어와이즈 테스트", "publishDate": "2026-12-09", "status": "active" },
   { "no": 6, "topicId": "exploratory-testing", "title": "탐색적 테스트", "publishDate": "2026-12-10", "status": "active" },
-  { "no": 7, "topicId": "risk-based-testing", "title": "리스크 기반 테스트", "publishDate": "2026-12-11", "status": "active" }
+  { "no": 7, "topicId": "risk-based-testing", "title": "리스크 기반 테스트", "publishDate": "2026-12-11", "status": "active" },
+  { "no": 8, "topicId": "error-guessing", "title": "오류 추측", "publishDate": "2026-12-12", "status": "active" },
+  { "no": 9, "topicId": "scenario-testing", "title": "시나리오 테스트", "publishDate": "2026-12-13", "status": "active" },
+  { "no": 10, "topicId": "regression-testing", "title": "회귀 테스트", "publishDate": "2026-12-14", "status": "active" },
+  { "no": 11, "topicId": "smoke-testing", "title": "스모크 테스트", "publishDate": "2026-12-15", "status": "active" },
+  { "no": 12, "topicId": "test-pyramid", "title": "테스트 피라미드", "publishDate": "2026-12-16", "status": "active" },
+  { "no": 13, "topicId": "defect-severity-priority", "title": "심각도와 우선순위", "publishDate": "2026-12-17", "status": "active" },
+  { "no": 14, "topicId": "bug-report", "title": "결함 보고서 쓰기", "publishDate": "2026-12-18", "status": "active" },
+  { "no": 15, "topicId": "acceptance-criteria", "title": "인수 기준", "publishDate": "2026-12-19", "status": "active" },
+  { "no": 16, "topicId": "test-coverage", "title": "테스트 커버리지", "publishDate": "2026-12-20", "status": "active" },
+  { "no": 17, "topicId": "flaky-test", "title": "불안정한 테스트", "publishDate": "2026-12-21", "status": "active" }
 ]
