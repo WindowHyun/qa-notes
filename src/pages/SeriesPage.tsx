@@ -11,10 +11,10 @@ export default function SeriesPage() {
   useTitle(s?.name ?? '페이지를 찾을 수 없습니다');
   if (!s) return <NotFound />;
   return (
-    <>
+    <div className="narrow">
       <h1>{s.name}</h1>
-      <p className="count">{s.posts.length}개의 글 · 번호순</p>
+      <p className="count" style={{ marginTop: 8 }}>{s.posts.length}개의 글 · 번호순</p>
       <ul className="grid">{s.posts.map((p) => <PostCard key={p.no} p={p} />)}</ul>
-    </>
+    </div>
   );
 }
