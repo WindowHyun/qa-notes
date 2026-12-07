@@ -116,4 +116,42 @@ describe('글 속 숫자와 계산 확인', () => {
     const t = text(post(22));
     for (const s of ['4 ÷ 40 = 10%', '15 ÷ 60 = 25%', '36 ÷ 40 = 90%', '45 ÷ 60 = 75%']) expect(t).toContain(s);
   });
+  it('25번 데이터 이관: 10,000 − 9,987 = 13명, 누락 비율 0.13%', () => {
+    expect(10000 - 9987).toBe(13);
+    expect((13 / 10000) * 100).toBeCloseTo(0.13, 10);
+    const t = text(post(25));
+    for (const s of ['10,000 − 9,987 = 13명', '13 ÷ 10,000 = 0.13%']) expect(t).toContain(s);
+  });
+
+  it('26번 테스트 계획: 60개 ÷ 하루 12개 = 5일, 하루 지연되면 6일', () => {
+    expect(60 / 12).toBe(5);
+    expect(60 / 12 + 1).toBe(6);
+    const t = text(post(26));
+    for (const s of ['60개 ÷ 하루 12개 = 5일', '→ 6일']) expect(t).toContain(s);
+  });
+
+  it('28번 자동화 대상 선정: 200분, 3개월, 월 40분, 15개월', () => {
+    expect(20 * 10).toBe(200);
+    expect(600 / 200).toBe(3);
+    expect(20 * 2).toBe(40);
+    expect(600 / 40).toBe(15);
+    const t = text(post(28));
+    for (const s of ['20분 × 10회 = 200분', '600 ÷ 200 = 3개월', '600 ÷ 40 = 15개월']) expect(t).toContain(s);
+  });
+
+  it('29번 날짜와 시간: 30일 이용권 만료일과 윤년 규칙', () => {
+    const leap = (y: number) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+    expect([leap(2028), leap(2027), leap(2100), leap(2000)]).toEqual([true, false, false, true]);
+    const plus30 = (iso: string) => {
+      const d = new Date(`${iso}T00:00:00Z`);
+      d.setUTCDate(d.getUTCDate() + 30);
+      return d.toISOString().slice(0, 10);
+    };
+    expect(plus30('2028-02-01')).toBe('2028-03-02');
+    expect(plus30('2027-02-01')).toBe('2027-03-03');
+    expect(plus30('2027-01-31')).toBe('2027-03-02');
+    expect(plus30('2100-02-01')).toBe('2100-03-03');
+    const t = text(post(29));
+    for (const s of ['2028-03-02', '2027-03-03', '2027-03-02', '2100-03-03']) expect(t).toContain(s);
+  });
 });
