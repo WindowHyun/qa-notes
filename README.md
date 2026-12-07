@@ -14,7 +14,7 @@ Vite + React + TypeScript 정적 사이트이고, GitHub Actions가 매일 한�
 | 검사·생성·빌드 스크립트 | `scripts/` |
 | 자동화 | `.github/workflows/publish.yml` |
 
-공개 조건은 **`draft: false` 이고 `publishDate`(한국 날짜)가 오늘 이전이거나 오늘인 글**입니다. 지금 있는 글(1~17번)은 모두 `draft: true` 초안이라, 검토 후 `false`로 바꾼 글만 공개됩니다. 공개일은 2026-12-05부터 하루 1개씩입니다.
+공개 조건은 **`draft: false` 이고 `publishDate`(한국 날짜)가 오늘 이전이거나 오늘인 글**입니다. 새 글은 `draft: true` 초안으로 시작하고, 검토 후 `false`로 바꾼 글만 공개됩니다. 공개일은 2026-12-05부터 하루 1개씩이고, 지금 있는 글(1~29번)은 모두 검토를 마쳐 `false`입니다.
 
 ## 준비물 (내 컴퓨터)
 
