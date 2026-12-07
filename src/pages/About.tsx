@@ -6,7 +6,7 @@ export default function About() {
   useTitle('소개');
   const { author, portfolioUrl, about } = site;
   return (
-    <article className="post">
+    <article className="post" style={{ margin: 0 }}>
       <h1>소개</h1>
       <h2>블로그를 만든 이유</h2>
       {about.reason.map((r) => <p key={r}>{r}</p>)}
