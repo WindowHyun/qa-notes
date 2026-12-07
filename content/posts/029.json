@@ -7,7 +7,7 @@
     "id": "design-techniques",
     "name": "테스트 설계 기법"
   },
-  "draft": true,
+  "draft": false,
   "title": "날짜와 시간 테스트",
   "definition": "윤년, 월말, 자정, 시간대처럼 날짜와 시간이 바뀌는 지점에서 결과가 맞는지 확인하는 테스트입니다.",
   "usage": "구독 만료, 예약, 마감, 정기 결제처럼 날짜 계산이 들어가는 기능",

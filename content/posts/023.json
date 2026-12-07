@@ -7,7 +7,7 @@
     "id": "test-approaches",
     "name": "테스트 접근법"
   },
-  "draft": true,
+  "draft": false,
   "title": "정적 테스트",
   "definition": "프로그램을 실행하지 않고 요구사항, 설계, 코드를 읽고 검토해 결함을 찾는 방법입니다.",
   "usage": "개발을 시작하기 전 요구사항 문서와 화면 설계 검토, 코드 병합 전 검토",

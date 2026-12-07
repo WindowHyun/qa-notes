@@ -7,7 +7,7 @@
     "id": "test-approaches",
     "name": "테스트 접근법"
   },
-  "draft": true,
+  "draft": false,
   "title": "API 테스트",
   "definition": "화면을 거치지 않고 서버에 요청을 직접 보내, 응답과 오류 처리가 맞는지 확인하는 테스트입니다.",
   "usage": "화면이 아직 없거나, 앱과 웹이 같은 서버 기능을 함께 쓰는 경우",

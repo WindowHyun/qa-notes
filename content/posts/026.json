@@ -7,7 +7,7 @@
     "id": "test-operations",
     "name": "테스트 운영"
   },
-  "draft": true,
+  "draft": false,
   "title": "테스트 계획",
   "definition": "무엇을 어디까지, 누가, 언제, 어떤 환경에서 시험할지 미리 정해 적어 둔 문서입니다.",
   "usage": "새 기능이나 출시를 앞두고 시험의 범위와 일정을 팀과 맞추는 자리",

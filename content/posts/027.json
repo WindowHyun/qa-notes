@@ -7,7 +7,7 @@
     "id": "defect-management",
     "name": "결함 관리"
   },
-  "draft": true,
+  "draft": false,
   "title": "결함 수명주기",
   "definition": "결함이 발견된 뒤 고치고 확인해 닫을 때까지 거치는 상태의 흐름을 정해 둔 것입니다.",
   "usage": "여러 사람이 결함을 나눠 맡을 때 지금 누가 무엇을 할 차례인지 알리는 일",
