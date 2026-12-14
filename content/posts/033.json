@@ -7,7 +7,7 @@
     "id": "non-functional-testing",
     "name": "비기능 테스트"
   },
-  "draft": true,
+  "draft": false,
   "title": "사용성 테스트",
   "definition": "실제와 비슷한 사용자가 과업을 해 보게 하고, 어디서 막히고 헤매는지 지켜보는 테스트입니다.",
   "usage": "기능은 맞게 동작하는데 사용자가 쓰기 어렵다는 말이 나올 때 불편의 원인을 찾는 일",

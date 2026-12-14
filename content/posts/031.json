@@ -7,7 +7,7 @@
     "id": "non-functional-testing",
     "name": "비기능 테스트"
   },
-  "draft": true,
+  "draft": false,
   "title": "접근성 테스트",
   "definition": "시각, 청각, 운동 능력이 다른 사람도 화면을 쓸 수 있는지, 키보드와 화면 낭독기로 확인하는 테스트입니다.",
   "usage": "마우스를 못 쓰거나 화면이 잘 안 보이는 사용자까지 포함해 서비스를 쓰게 하는 일",
