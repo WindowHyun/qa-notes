@@ -27,5 +27,12 @@
   { "no": 26, "topicId": "test-plan", "title": "테스트 계획", "publishDate": "2026-12-30", "status": "active" },
   { "no": 27, "topicId": "defect-lifecycle", "title": "결함 수명주기", "publishDate": "2026-12-31", "status": "active" },
   { "no": 28, "topicId": "automation-candidates", "title": "자동화 대상 선정", "publishDate": "2027-01-01", "status": "active" },
-  { "no": 29, "topicId": "date-time-testing", "title": "날짜와 시간 테스트", "publishDate": "2027-01-02", "status": "active" }
+  { "no": 29, "topicId": "date-time-testing", "title": "날짜와 시간 테스트", "publishDate": "2027-01-02", "status": "active" },
+  { "no": 30, "topicId": "compatibility-testing", "title": "호환성 테스트", "publishDate": "2027-01-03", "status": "active" },
+  { "no": 31, "topicId": "accessibility-testing", "title": "접근성 테스트", "publishDate": "2027-01-04", "status": "active" },
+  { "no": 32, "topicId": "mutation-testing", "title": "변이 테스트", "publishDate": "2027-01-05", "status": "active" },
+  { "no": 33, "topicId": "usability-testing", "title": "사용성 테스트", "publishDate": "2027-01-06", "status": "active" },
+  { "no": 34, "topicId": "canary-release-check", "title": "카나리 배포 확인", "publishDate": "2027-01-07", "status": "active" },
+  { "no": 35, "topicId": "concurrency-testing", "title": "동시성 테스트", "publishDate": "2027-01-08", "status": "active" },
+  { "no": 36, "topicId": "test-result-report", "title": "테스트 결과 보고", "publishDate": "2027-01-09", "status": "active" }
 ]

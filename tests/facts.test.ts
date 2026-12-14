@@ -154,4 +154,52 @@ describe('글 속 숫자와 계산 확인', () => {
     const t = text(post(29));
     for (const s of ['2028-03-02', '2027-03-03', '2027-03-02', '2100-03-03']) expect(t).toContain(s);
   });
+
+  it('30번 호환성: 브라우저 점유율의 합과 누적값', () => {
+    const share = [45, 28, 14, 9, 4];
+    expect(share.reduce((a, b) => a + b, 0)).toBe(100);
+    const cum = share.map((_, i) => share.slice(0, i + 1).reduce((a, b) => a + b, 0));
+    expect(cum).toEqual([45, 73, 87, 96, 100]);
+    const t = text(post(30));
+    for (const s of ['누적 45%', '누적 73%', '누적 87%', '누적 96%', '누적 100%']) expect(t).toContain(s);
+  });
+
+  it('32번 변이 테스트: 살아남은 10개, 변이 점수 80%', () => {
+    expect(50 - 40).toBe(10);
+    expect((40 / 50) * 100).toBe(80);
+    const t = text(post(32));
+    for (const s of ['50 − 40', '40 ÷ 50 = 80%']) expect(t).toContain(s);
+  });
+
+  it('33번 사용성: 참가자 5명의 성공률 100·80·60·20%', () => {
+    expect([5, 4, 3, 1].map((n) => (n / 5) * 100)).toEqual([100, 80, 60, 20]);
+    const t = text(post(33));
+    for (const s of ['5 ÷ 5 = 100%', '4 ÷ 5 = 80%', '3 ÷ 5 = 60%', '1 ÷ 5 = 20%']) expect(t).toContain(s);
+  });
+
+  it('34번 카나리: 중단 기준 0.8%, 5% 단계 0.5%는 계속, 25% 단계 1.5%는 중단', () => {
+    const limit = Math.round(0.4 * 2 * 10) / 10;
+    expect(limit).toBe(0.8);
+    const r5 = (10 / 2000) * 100;
+    const r25 = (120 / 8000) * 100;
+    expect(r5).toBeCloseTo(0.5, 10);
+    expect(r25).toBeCloseTo(1.5, 10);
+    expect(r5 <= limit).toBe(true);
+    expect(r25 > limit).toBe(true);
+    const t = text(post(34));
+    for (const s of ['0.4 × 2 = 0.8%', '10 ÷ 2,000 = 0.5%', '120 ÷ 8,000 = 1.5%']) expect(t).toContain(s);
+  });
+
+  it('35번 동시성: 재고 5개에 주문 8건이면 성공 5건, 부족 안내 3건', () => {
+    expect(8 - 5).toBe(3);
+    expect(text(post(35))).toContain('8 − 5 = 3건');
+  });
+
+  it('36번 결과 보고: 82+10+8=100, 통과율 82%, 실행한 비율 92%', () => {
+    expect(82 + 10 + 8).toBe(100);
+    expect((82 / 100) * 100).toBe(82);
+    expect(((82 + 10) / 100) * 100).toBe(92);
+    const t = text(post(36));
+    for (const s of ['82 ÷ 100 = 82%', '82 + 10 + 8 = 100개', '(82 + 10) ÷ 100 = 92%']) expect(t).toContain(s);
+  });
 });
