@@ -34,5 +34,12 @@
   { "no": 33, "topicId": "usability-testing", "title": "사용성 테스트", "publishDate": "2027-01-06", "status": "active" },
   { "no": 34, "topicId": "canary-release-check", "title": "카나리 배포 확인", "publishDate": "2027-01-07", "status": "active" },
   { "no": 35, "topicId": "concurrency-testing", "title": "동시성 테스트", "publishDate": "2027-01-08", "status": "active" },
-  { "no": 36, "topicId": "test-result-report", "title": "테스트 결과 보고", "publishDate": "2027-01-09", "status": "active" }
+  { "no": 36, "topicId": "test-result-report", "title": "테스트 결과 보고", "publishDate": "2027-01-09", "status": "active" },
+  { "no": 37, "topicId": "security-testing-basics", "title": "보안 테스트 기초", "publishDate": "2027-01-10", "status": "active" },
+  { "no": 38, "topicId": "recovery-testing", "title": "복구 테스트", "publishDate": "2027-01-11", "status": "active" },
+  { "no": 39, "topicId": "defect-root-cause", "title": "결함 원인 분석", "publishDate": "2027-01-12", "status": "active" },
+  { "no": 40, "topicId": "test-environment-management", "title": "테스트 환경 관리", "publishDate": "2027-01-13", "status": "active" },
+  { "no": 41, "topicId": "localization-testing", "title": "현지화 테스트", "publishDate": "2027-01-14", "status": "active" },
+  { "no": 42, "topicId": "data-driven-testing", "title": "데이터 기반 테스트", "publishDate": "2027-01-15", "status": "active" },
+  { "no": 43, "topicId": "dependency-upgrade-check", "title": "라이브러리 업데이트 검증", "publishDate": "2027-01-16", "status": "active" }
 ]

@@ -202,4 +202,62 @@ describe('글 속 숫자와 계산 확인', () => {
     const t = text(post(36));
     for (const s of ['82 ÷ 100 = 82%', '82 + 10 + 8 = 100개', '(82 + 10) ÷ 100 = 92%']) expect(t).toContain(s);
   });
+
+  it('37번 보안 기초: 5회 실패 시 15분 잠금, 10:00 + 15분 = 10:15', () => {
+    const toMin = (hm: string) => Number(hm.slice(0, 2)) * 60 + Number(hm.slice(3));
+    const unlock = toMin('10:00') + 15;
+    expect(unlock).toBe(toMin('10:15'));
+    expect(toMin('10:14') < unlock).toBe(true);
+    expect(5 - 4).toBe(1);
+    const t = text(post(37));
+    for (const s of ['10:00에 잠긴 뒤 10:14에 시도', '해제는 10:15', '10:15에 맞는 비밀번호']) expect(t).toContain(s);
+  });
+
+  it('38번 복구: 10:00 → 10:24는 24분, 09:57 → 10:00은 3분, 둘 다 목표 이내', () => {
+    const toMin = (hm: string) => Number(hm.slice(0, 2)) * 60 + Number(hm.slice(3));
+    const took = toMin('10:24') - toMin('10:00');
+    const lost = toMin('10:00') - toMin('09:57');
+    expect([took, lost]).toEqual([24, 3]);
+    expect(took <= 30 && lost <= 5).toBe(true);
+    const t = text(post(38));
+    for (const s of ['복구에 24분 걸림', '3분 · 목표 5분 이내 통과']) expect(t).toContain(s);
+  });
+
+  it('39번 결함 원인 분석: 12+9+6+3=30건이고 비율 40·30·20·10%', () => {
+    const n = [12, 9, 6, 3];
+    expect(n.reduce((a, b) => a + b, 0)).toBe(30);
+    expect(n.map((x) => (x / 30) * 100)).toEqual([40, 30, 20, 10]);
+    const t = text(post(39));
+    for (const s of ['12 ÷ 30 = 40%', '9 ÷ 30 = 30%', '6 ÷ 30 = 20%', '3 ÷ 30 = 10%', '12 + 9 + 6 + 3 = 30건']) expect(t).toContain(s);
+  });
+
+  it('40번 테스트 환경: 20개 중 17개 같으면 다른 것 3개, 일치율 85%', () => {
+    expect(20 - 17).toBe(3);
+    expect((17 / 20) * 100).toBe(85);
+    expect(text(post(40))).toContain('85%');
+  });
+
+  it('41번 현지화: 글자 수 4자와 11자(공백 포함), 2.75배', () => {
+    expect([...'주문하기'].length).toBe(4);
+    expect('Place order'.length).toBe(11);
+    expect(11 / 4).toBe(2.75);
+    const t = text(post(41));
+    for (const s of ['4자', '11자 · 4자의 2.75배', '01/10/2027']) expect(t).toContain(s);
+  });
+
+  it('42번 데이터 기반: 쿠폰 5종 × 등급 3종 = 15행', () => {
+    expect(5 * 3).toBe(15);
+    expect(text(post(42))).toContain('15행');
+  });
+
+  it('43번 라이브러리 업데이트: 1.4.2 기준으로 1.4.3은 패치, 1.5.0은 마이너, 2.0.0은 메이저', () => {
+    const kind = (from: string, to: string) => {
+      const [a, b] = from.split('.').map(Number);
+      const [c, d] = to.split('.').map(Number);
+      return c !== a ? 'major' : d !== b ? 'minor' : 'patch';
+    };
+    expect(['1.4.3', '1.5.0', '2.0.0'].map((v) => kind('1.4.2', v))).toEqual(['patch', 'minor', 'major']);
+    const t = text(post(43));
+    for (const s of ['1.4.3', '1.5.0', '2.0.0']) expect(t).toContain(s);
+  });
 });
